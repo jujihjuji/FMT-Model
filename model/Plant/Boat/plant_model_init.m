@@ -13,6 +13,15 @@ plant_model.Jxx = 2.1512;	% moment of inertia in body x axis
 plant_model.Jyy = 3.4418;	% moment of inertia in body y axis
 plant_model.Jzz = 0.3475;	% moment of inertia in body z axis
 
+%% Twin thruster parameters (simulation defaults; replace with measured values)
+% Preserve the old model's nominal total forward thrust at 2000 us:
+% 0.0404 * 2000 - 60.6 - 1 = 19.2 N. Split it equally across both sides.
+boat_thruster.max_left_N = single(9.6);
+boat_thruster.max_right_N = single(9.6);
+% Assumed symmetric lateral offsets from CG, in body FRD (right is positive).
+boat_thruster.y_left_m = single(-0.25);
+boat_thruster.y_right_m = single(0.25);
+
 %% Exported Value
 PLANT_EXPORT_VALUE.period = uint32(PLANT_CONST.dt*1e3); 
 PLANT_EXPORT_VALUE.model_info = int8([model_name, ' ', model_version, 0]); % 0 for end of string
